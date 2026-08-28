@@ -1,107 +1,226 @@
 <!DOCTYPE html>
+
 <html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Muzan Kibutsuji | Información legal</title>
 
-    <meta
-        name="description"
-        content="Información legal oficial de Muzan Kibutsuji: Política de Privacidad y Condiciones del Servicio."
-    >
+<title>Muzan Kibutsuji | Información legal</title>
 
-    <link rel="stylesheet" href="./styles.css">
+<meta
+    name="description"
+    content="Información legal oficial de Muzan Kibutsuji: Política de Privacidad y Condiciones del Servicio."
+>
+
+<meta
+    name="theme-color"
+    content="#07080c"
+    id="themeColor"
+>
+
+<link rel="stylesheet" href="./styles.css">
+
+<!-- Aplicar el tema antes de mostrar la página -->
+<script>
+    (function () {
+        try {
+            const temaGuardado = localStorage.getItem("tema");
+
+            if (temaGuardado === "claro") {
+                document.documentElement.setAttribute(
+                    "data-theme",
+                    "light"
+                );
+            } else if (temaGuardado === "oscuro") {
+                document.documentElement.setAttribute(
+                    "data-theme",
+                    "dark"
+                );
+            } else {
+                const prefiereClaro =
+                    window.matchMedia &&
+                    window.matchMedia(
+                        "(prefers-color-scheme: light)"
+                    ).matches;
+
+                document.documentElement.setAttribute(
+                    "data-theme",
+                    prefiereClaro ? "light" : "dark"
+                );
+            }
+        } catch (error) {
+            document.documentElement.setAttribute(
+                "data-theme",
+                "dark"
+            );
+        }
+    })();
+</script>
+
+
 </head>
 
 <body>
 
-    <!-- NAVBAR -->
-    <header class="hero">
 
-        <nav class="navbar contenedor">
+<!-- =====================================================
+     NAVBAR
+     ===================================================== -->
 
-            <a href="./index.html" class="marca" aria-label="Ir al inicio">
+<header class="hero">
 
-                <div class="marca-logo">
+    <nav class="navbar contenedor">
 
-                    <img
-                        src="./muzan.jpg"
-                        alt="Muzan Kibutsuji"
-                        onerror="this.style.display='none'; this.parentElement.classList.add('imagen-error');"
-                    >
+        <a
+            href="./index.html"
+            class="marca"
+            aria-label="Ir al inicio"
+        >
 
-                    <span class="marca-fallback" aria-hidden="true">
-                        MK
-                    </span>
-
-                </div>
-
-                <span>Muzan Kibutsuji</span>
-
-            </a>
-
-
-            <button
-                class="tema-btn"
-                id="temaBtn"
-                type="button"
-                aria-label="Cambiar tema"
-                title="Cambiar tema"
-            >
-                <span id="iconoTema" aria-hidden="true">🌙</span>
-            </button>
-
-        </nav>
-
-
-        <!-- HERO -->
-        <div class="hero-contenido contenedor">
-
-            <div class="logo-grande">
+            <div class="marca-logo">
 
                 <img
                     src="./muzan.jpg"
                     alt="Muzan Kibutsuji"
-                    onerror="this.style.display='none'; this.parentElement.classList.add('imagen-error');"
+                    onerror="
+                        this.style.display='none';
+                        this.parentElement.classList.add('imagen-error');
+                    "
                 >
 
-                <div class="mensaje-imagen" aria-hidden="true">
+                <span
+                    class="marca-fallback"
+                    aria-hidden="true"
+                >
                     MK
-                </div>
+                </span>
 
             </div>
 
+            <span class="marca-nombre">
+                Muzan Kibutsuji
+            </span>
 
-            <div class="hero-texto">
+        </a>
 
-                <span class="etiqueta">
-                    DOCUMENTACIÓN OFICIAL
-                </span>
 
-                <h1>
-                    Muzan Kibutsuji
-                </h1>
+        <!-- =================================================
+             BOTÓN TEMA
+             ================================================= -->
 
-                <p>
-                    Información legal y documentación oficial
-                    del Bot para Discord.
-                </p>
+        <button
+            class="tema-btn"
+            id="temaBtn"
+            type="button"
+            aria-label="Cambiar a modo claro"
+            title="Cambiar a modo claro"
+        >
 
-                <div class="actualizacion">
+            <span
+                id="iconoTema"
+                aria-hidden="true"
+            >
+                🌙
+            </span>
 
-                    <span class="punto" aria-hidden="true"></span>
+        </button>
 
-                    <span>
-                        Documentación actualizada:
+    </nav>
+
+
+    <!-- =================================================
+         HERO
+         ================================================= -->
+
+    <div class="hero-contenido contenedor">
+
+        <div class="logo-grande">
+
+            <img
+                src="./muzan.jpg"
+                alt="Muzan Kibutsuji"
+                onerror="
+                    this.style.display='none';
+                    this.parentElement.classList.add('imagen-error');
+                "
+            >
+
+            <div
+                class="mensaje-imagen"
+                aria-hidden="true"
+            >
+                MK
+            </div>
+
+        </div>
+
+
+        <div class="hero-texto">
+
+            <span class="etiqueta">
+                DOCUMENTACIÓN OFICIAL
+            </span>
+
+            <h1>
+                Muzan Kibutsuji
+            </h1>
+
+            <p>
+                Información legal y documentación oficial
+                del Bot para Discord.
+            </p>
+
+
+            <!-- =================================================
+                 ÚLTIMA ACTUALIZACIÓN
+                 ================================================= -->
+
+            <div
+                class="actualizacion"
+                aria-label="Última actualización de la documentación"
+            >
+
+                <span
+                    class="punto"
+                    aria-hidden="true"
+                ></span>
+
+
+                <div class="actualizacion-info">
+
+                    <span class="actualizacion-titulo">
+                        Última actualización
                     </span>
 
-                    <strong>
-                        <time datetime="2026-08-22">
+
+                    <div class="actualizacion-fecha">
+
+                        <time
+                            id="fechaActualizacion"
+                            datetime="2026-08-22T18:30:00"
+                        >
                             22 de agosto de 2026
                         </time>
-                    </strong>
+
+                        <span
+                            class="separador-fecha"
+                            aria-hidden="true"
+                        >
+                            •
+                        </span>
+
+                        <span id="horaActualizacion">
+                            18:30
+                        </span>
+
+                    </div>
+
+
+                    <span class="actualizacion-nota">
+                        Documentación revisada y actualizada
+                    </span>
 
                 </div>
 
@@ -109,198 +228,444 @@
 
         </div>
 
-    </header>
+    </div>
+
+</header>
 
 
-    <!-- CONTENIDO -->
-    <main class="contenedor">
+<!-- =====================================================
+     CONTENIDO PRINCIPAL
+     ===================================================== -->
 
-        <section class="bienvenida">
+<main class="contenedor">
+
+
+    <!-- =================================================
+         BIENVENIDA
+         ================================================= -->
+
+    <section class="bienvenida">
+
+        <span class="seccion-etiqueta">
+            INFORMACIÓN LEGAL
+        </span>
+
+        <h2>
+            Todo lo que necesitas saber
+        </h2>
+
+        <p>
+            Bienvenido a la página oficial de información legal de
+            <strong>Muzan Kibutsuji</strong>.
+        </p>
+
+        <p>
+            Aquí encontrarás información sobre el funcionamiento
+            del Bot, el tratamiento de datos y las condiciones
+            aplicables al utilizar nuestros servicios.
+        </p>
+
+    </section>
+
+
+    <!-- =================================================
+         DOCUMENTOS
+         ================================================= -->
+
+    <section
+        class="documentos"
+        aria-label="Documentación legal"
+    >
+
+        <div class="seccion-cabecera">
 
             <span class="seccion-etiqueta">
-                INFORMACIÓN LEGAL
+                DOCUMENTACIÓN
             </span>
 
             <h2>
-                Todo lo que necesitas saber
+                Documentos legales
             </h2>
 
             <p>
-                Bienvenido a la página oficial de información legal de
-                <strong>Muzan Kibutsuji</strong>.
+                Consulta la información relacionada con el uso
+                y funcionamiento de Muzan Kibutsuji.
             </p>
 
-            <p>
-                Aquí encontrarás información sobre el funcionamiento
-                del Bot, el tratamiento de datos y las condiciones
-                aplicables al utilizar nuestros servicios.
-            </p>
-
-        </section>
+        </div>
 
 
-        <!-- DOCUMENTOS -->
-        <section class="documentos" aria-label="Documentación legal">
+        <!-- =================================================
+             POLÍTICA DE PRIVACIDAD
+             ================================================= -->
 
-            <!-- PRIVACIDAD -->
-            <a
-                href="./privacidad.html"
-                class="tarjeta"
+        <a
+            href="./privacidad.html"
+            class="tarjeta"
+            aria-label="Leer Política de Privacidad"
+        >
+
+            <div
+                class="icono"
+                aria-hidden="true"
             >
-
-                <div class="icono" aria-hidden="true">
-                    🔒
-                </div>
-
-                <div class="tarjeta-contenido">
-
-                    <span class="tarjeta-tipo">
-                        DOCUMENTO 01
-                    </span>
-
-                    <h2>
-                        Política de Privacidad
-                    </h2>
-
-                    <p>
-                        Conoce qué información puede procesar
-                        Muzan Kibutsuji, cómo se utiliza, cómo se
-                        protege y cómo puedes solicitar su eliminación.
-                    </p>
-
-                    <span class="tarjeta-link">
-                        Leer Política de Privacidad
-                        <span aria-hidden="true">→</span>
-                    </span>
-
-                </div>
-
-            </a>
-
-
-            <!-- CONDICIONES -->
-            <a
-                href="./condiciones.html"
-                class="tarjeta"
-            >
-
-                <div class="icono" aria-hidden="true">
-                    📜
-                </div>
-
-                <div class="tarjeta-contenido">
-
-                    <span class="tarjeta-tipo">
-                        DOCUMENTO 02
-                    </span>
-
-                    <h2>
-                        Condiciones del Servicio
-                    </h2>
-
-                    <p>
-                        Consulta las reglas, responsabilidades
-                        y condiciones aplicables al utilizar
-                        Muzan Kibutsuji.
-                    </p>
-
-                    <span class="tarjeta-link">
-                        Leer Condiciones del Servicio
-                        <span aria-hidden="true">→</span>
-                    </span>
-
-                </div>
-
-            </a>
-
-        </section>
-
-
-        <!-- AVISO -->
-        <section class="aviso">
-
-            <div class="aviso-icono" aria-hidden="true">
-                ℹ
+                🔒
             </div>
 
-            <div>
+
+            <div class="tarjeta-contenido">
+
+                <span class="tarjeta-tipo">
+                    DOCUMENTO 01
+                </span>
 
                 <h3>
-                    Sobre esta documentación
+                    Política de Privacidad
                 </h3>
 
                 <p>
-                    Estas páginas contienen la documentación oficial
-                    relacionada con Muzan Kibutsuji. La información
-                    puede actualizarse cuando cambien las funciones,
-                    políticas o condiciones del servicio.
+                    Conoce qué información puede procesar
+                    Muzan Kibutsuji, cómo se utiliza, cómo se
+                    protege y cómo puedes solicitar su eliminación.
                 </p>
 
-            </div>
+                <span class="tarjeta-link">
+                    Leer Política de Privacidad
 
-        </section>
-
-    </main>
-
-
-    <!-- FOOTER -->
-    <footer>
-
-        <div class="contenedor footer-contenido">
-
-            <div>
-
-                <strong>
-                    Muzan Kibutsuji
-                </strong>
-
-                <p>
-                    Desarrollado por Alvaro Carrillo
-                </p>
-
-            </div>
-
-            <div class="footer-fecha">
-
-                <span>
-                    Última actualización
+                    <span aria-hidden="true">
+                        →
+                    </span>
                 </span>
 
-                <time datetime="2026-08-22">
-                    22 de agosto de 2026
-                </time>
+            </div>
+
+        </a>
+
+
+        <!-- =================================================
+             CONDICIONES DEL SERVICIO
+             ================================================= -->
+
+        <a
+            href="./condiciones.html"
+            class="tarjeta"
+            aria-label="Leer Condiciones del Servicio"
+        >
+
+            <div
+                class="icono"
+                aria-hidden="true"
+            >
+                📜
+            </div>
+
+
+            <div class="tarjeta-contenido">
+
+                <span class="tarjeta-tipo">
+                    DOCUMENTO 02
+                </span>
+
+                <h3>
+                    Condiciones del Servicio
+                </h3>
+
+                <p>
+                    Consulta las reglas, responsabilidades
+                    y condiciones aplicables al utilizar
+                    Muzan Kibutsuji.
+                </p>
+
+                <span class="tarjeta-link">
+                    Leer Condiciones del Servicio
+
+                    <span aria-hidden="true">
+                        →
+                    </span>
+                </span>
 
             </div>
 
+        </a>
+
+    </section>
+
+
+    <!-- =================================================
+         AVISO
+         ================================================= -->
+
+    <section class="aviso">
+
+        <div
+            class="aviso-icono"
+            aria-hidden="true"
+        >
+            ℹ
         </div>
 
 
-        <div class="contenedor copyright">
+        <div>
+
+            <h2>
+                Sobre esta documentación
+            </h2>
 
             <p>
-                © 2026 Alvaro Carrillo — Muzan Kibutsuji.
-                Todos los derechos reservados.
+                Estas páginas contienen la documentación oficial
+                relacionada con Muzan Kibutsuji.
+            </p>
+
+            <p>
+                La información puede actualizarse cuando cambien
+                las funciones, políticas o condiciones del servicio.
             </p>
 
         </div>
 
-    </footer>
+    </section>
 
 
-    <!-- TEMA OSCURO / CLARO -->
-    <script>
-        const temaBtn = document.getElementById("temaBtn");
-        const iconoTema = document.getElementById("iconoTema");
+</main>
 
-        function aplicarTema(tema) {
-            const esClaro = tema === "claro";
 
-            document.body.classList.toggle(
-                "tema-claro",
-                esClaro
+<!-- =====================================================
+     FOOTER
+     ===================================================== -->
+
+<footer>
+
+    <div class="contenedor footer-contenido">
+
+        <div>
+
+            <strong>
+                Muzan Kibutsuji
+            </strong>
+
+            <p>
+                Desarrollado por Alvaro Carrillo
+            </p>
+
+        </div>
+
+
+        <div class="footer-fecha">
+
+            <span>
+                Última actualización
+            </span>
+
+            <time
+                id="fechaFooter"
+                datetime="2026-08-22T18:30:00"
+            >
+                22 de agosto de 2026
+            </time>
+
+            <span id="horaFooter">
+                12:34
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="contenedor copyright">
+
+        <p>
+            © 2026 Alvaro Carrillo — Muzan Kibutsuji.
+            Todos los derechos reservados.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+     ===================================================== -->
+
+<script>
+
+    /* =====================================================
+       ÚLTIMA ACTUALIZACIÓN
+
+       CAMBIA SOLAMENTE ESTA FECHA CADA VEZ QUE
+       PUBLIQUES UNA NUEVA VERSIÓN.
+
+       Formato:
+       YYYY-MM-DDTHH:MM:SS
+
+       Ejemplo:
+       2026-08-28T21:45:00
+       ===================================================== */
+
+    const ULTIMA_ACTUALIZACION =
+        "2026-08-28T12:30:00";
+
+
+    /* =====================================================
+       ELEMENTOS
+       ===================================================== */
+
+    const temaBtn =
+        document.getElementById("temaBtn");
+
+    const iconoTema =
+        document.getElementById("iconoTema");
+
+    const fechaActualizacion =
+        document.getElementById("fechaActualizacion");
+
+    const horaActualizacion =
+        document.getElementById("horaActualizacion");
+
+    const fechaFooter =
+        document.getElementById("fechaFooter");
+
+    const horaFooter =
+        document.getElementById("horaFooter");
+
+    const themeColor =
+        document.getElementById("themeColor");
+
+
+    /* =====================================================
+       MOSTRAR FECHA Y HORA
+       ===================================================== */
+
+    function mostrarFechaActualizacion() {
+
+        const fecha =
+            new Date(ULTIMA_ACTUALIZACION);
+
+        if (Number.isNaN(fecha.getTime())) {
+            console.error(
+                "La fecha de actualización no es válida."
             );
 
-            iconoTema.textContent = esClaro ? "☀️" : "🌙";
+            return;
+        }
+
+
+        const opcionesFecha = {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        };
+
+
+        const opcionesHora = {
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false
+        };
+
+
+        const fechaTexto =
+            new Intl.DateTimeFormat(
+                "es-ES",
+                opcionesFecha
+            ).format(fecha);
+
+
+        const horaTexto =
+            new Intl.DateTimeFormat(
+                "es-ES",
+                opcionesHora
+            ).format(fecha);
+
+
+        /* HERO */
+
+        if (fechaActualizacion) {
+
+            fechaActualizacion.textContent =
+                fechaTexto;
+
+            fechaActualizacion.dateTime =
+                ULTIMA_ACTUALIZACION;
+        }
+
+
+        if (horaActualizacion) {
+
+            horaActualizacion.textContent =
+                horaTexto;
+        }
+
+
+        /* FOOTER */
+
+        if (fechaFooter) {
+
+            fechaFooter.textContent =
+                fechaTexto;
+
+            fechaFooter.dateTime =
+                ULTIMA_ACTUALIZACION;
+        }
+
+
+        if (horaFooter) {
+
+            horaFooter.textContent =
+                horaTexto;
+        }
+
+    }
+
+
+    /* =====================================================
+       ACTUALIZAR COLOR DEL NAVEGADOR
+       ===================================================== */
+
+    function actualizarThemeColor(tema) {
+
+        if (!themeColor) {
+            return;
+        }
+
+        themeColor.setAttribute(
+            "content",
+            tema === "claro"
+                ? "#f5f6f8"
+                : "#07080c"
+        );
+    }
+
+
+    /* =====================================================
+       APLICAR TEMA
+       ===================================================== */
+
+    function aplicarTema(tema) {
+
+        const esClaro =
+            tema === "claro";
+
+
+        document.documentElement.setAttribute(
+            "data-theme",
+            esClaro
+                ? "light"
+                : "dark"
+        );
+
+
+        if (iconoTema) {
+
+            iconoTema.textContent =
+                esClaro
+                    ? "☀️"
+                    : "🌙";
+        }
+
+
+        if (temaBtn) {
 
             temaBtn.setAttribute(
                 "aria-label",
@@ -308,40 +673,131 @@
                     ? "Cambiar a modo oscuro"
                     : "Cambiar a modo claro"
             );
+
+
+            temaBtn.setAttribute(
+                "title",
+                esClaro
+                    ? "Cambiar a modo oscuro"
+                    : "Cambiar a modo claro"
+            );
         }
 
 
-        // Recuperar tema guardado
-        const temaGuardado = localStorage.getItem("tema");
-
-        aplicarTema(
-            temaGuardado === "claro"
-                ? "claro"
-                : "oscuro"
-        );
+        actualizarThemeColor(tema);
+    }
 
 
-        // Cambiar tema
-        temaBtn.addEventListener("click", () => {
+    /* =====================================================
+       OBTENER TEMA GUARDADO
+       ===================================================== */
 
-            const temaActual =
-                document.body.classList.contains("tema-claro")
-                    ? "claro"
-                    : "oscuro";
+    function obtenerTemaInicial() {
 
-            const nuevoTema =
-                temaActual === "claro"
-                    ? "oscuro"
-                    : "claro";
+        try {
 
-            localStorage.setItem(
-                "tema",
-                nuevoTema
+            const temaGuardado =
+                localStorage.getItem("tema");
+
+
+            if (
+                temaGuardado === "claro" ||
+                temaGuardado === "oscuro"
+            ) {
+
+                return temaGuardado;
+            }
+
+        } catch (error) {
+
+            console.warn(
+                "No se pudo acceder a localStorage."
             );
 
-            aplicarTema(nuevoTema);
-        });
-    </script>
+        }
+
+
+        /* Si nunca se eligió un tema,
+           usamos la preferencia del sistema. */
+
+        if (
+            window.matchMedia &&
+            window.matchMedia(
+                "(prefers-color-scheme: light)"
+            ).matches
+        ) {
+
+            return "claro";
+        }
+
+
+        return "oscuro";
+    }
+
+
+    /* =====================================================
+       TEMA INICIAL
+       ===================================================== */
+
+    const temaInicial =
+        obtenerTemaInicial();
+
+    aplicarTema(temaInicial);
+
+
+    /* =====================================================
+       CAMBIAR TEMA
+       ===================================================== */
+
+    if (temaBtn) {
+
+        temaBtn.addEventListener(
+            "click",
+            function () {
+
+                const temaActual =
+                    document.documentElement
+                        .getAttribute("data-theme");
+
+
+                const nuevoTema =
+                    temaActual === "light"
+                        ? "oscuro"
+                        : "claro";
+
+
+                aplicarTema(nuevoTema);
+
+
+                try {
+
+                    localStorage.setItem(
+                        "tema",
+                        nuevoTema
+                    );
+
+                } catch (error) {
+
+                    console.warn(
+                        "No se pudo guardar el tema."
+                    );
+
+                }
+
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       INICIALIZAR FECHA
+       ===================================================== */
+
+    mostrarFechaActualizacion();
+
+</script>
+
 
 </body>
 
